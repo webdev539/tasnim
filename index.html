@@ -1,0 +1,907 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Café Tasnime — Essaouira</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Cinzel:wght@400;600&family=Raleway:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --espresso:   #1a0f00;
+      --dark-roast: #2c1a0a;
+      --caramel:    #8b5a2b;
+      --gold:       #c9943a;
+      --sand:       #e8d5b0;
+      --cream:      #faf3e0;
+      --white:      #fff8f0;
+      --text:       #2c1a0a;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--cream);
+      color: var(--text);
+      font-family: 'Raleway', sans-serif;
+      font-weight: 300;
+      overflow-x: hidden;
+    }
+
+    /* ───── NOISE TEXTURE OVERLAY ───── */
+    body::before {
+      content: '';
+      position: fixed; inset: 0; pointer-events: none; z-index: 999;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+      opacity: 0.35;
+    }
+
+    /* ───── NAV ───── */
+    nav {
+      position: fixed; top: 0; width: 100%; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1.2rem 4rem;
+      background: rgba(26, 15, 0, 0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(201,148,58,0.2);
+      transition: all 0.4s;
+    }
+
+    .nav-logo {
+      font-family: 'Cinzel', serif;
+      font-size: 1.3rem;
+      color: var(--gold);
+      letter-spacing: 0.15em;
+      text-decoration: none;
+    }
+
+    .nav-logo span { color: var(--sand); font-weight: 400; }
+
+    .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+
+    .nav-links a {
+      color: var(--sand);
+      text-decoration: none;
+      font-size: 0.75rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      opacity: 0.8;
+      transition: opacity 0.3s, color 0.3s;
+    }
+
+    .nav-links a:hover { opacity: 1; color: var(--gold); }
+
+    /* ───── HERO ───── */
+    #hero {
+      height: 100vh; min-height: 600px;
+      position: relative;
+      display: flex; align-items: center; justify-content: center;
+      overflow: hidden;
+    }
+
+    .hero-bg {
+      position: absolute; inset: 0;
+      background: linear-gradient(160deg, #1a0f00 0%, #2c1a0a 50%, #5a3010 100%);
+
+    }
+
+    @keyframes slowZoom {
+      from { transform: scale(1); }
+      to   { transform: scale(1.06); }
+    }
+
+    /* Zellige geometric pattern overlay */
+    .hero-pattern {
+      position: absolute; inset: 0; pointer-events: none;
+      background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='rgba(201,148,58,0.07)' stroke-width='0.5'%3E%3Cpolygon points='30,2 58,15 58,45 30,58 2,45 2,15'/%3E%3Cpolygon points='30,10 50,20 50,40 30,50 10,40 10,20'/%3E%3Cline x1='30' y1='2' x2='30' y2='10'/%3E%3Cline x1='58' y1='15' x2='50' y2='20'/%3E%3Cline x1='58' y1='45' x2='50' y2='40'/%3E%3Cline x1='30' y1='58' x2='30' y2='50'/%3E%3Cline x1='2' y1='45' x2='10' y2='40'/%3E%3Cline x1='2' y1='15' x2='10' y2='20'/%3E%3C/g%3E%3C/svg%3E");
+      opacity: 1;
+    }
+
+    .hero-content {
+      position: relative; z-index: 2;
+      text-align: center;
+      animation: fadeUp 1.2s ease both;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(40px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .hero-tagline {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 1rem;
+      color: var(--gold);
+      letter-spacing: 0.4em;
+      text-transform: uppercase;
+      margin-bottom: 1.2rem;
+      animation: fadeUp 1.2s 0.2s ease both;
+    }
+
+    .hero-title {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(3.5rem, 8vw, 7rem);
+      color: var(--white);
+      line-height: 1;
+      letter-spacing: 0.08em;
+      margin-bottom: 0.3rem;
+      animation: fadeUp 1.2s 0.35s ease both;
+    }
+
+    .hero-title em {
+      display: block;
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-weight: 300;
+      font-size: 0.55em;
+      color: var(--sand);
+      letter-spacing: 0.3em;
+      margin-top: 0.4rem;
+    }
+
+    .hero-divider {
+      display: flex; align-items: center; justify-content: center; gap: 1rem;
+      margin: 2rem auto;
+      animation: fadeUp 1.2s 0.5s ease both;
+    }
+
+    .hero-divider span {
+      width: 60px; height: 1px; background: var(--gold); opacity: 0.6;
+    }
+
+    .hero-divider svg { color: var(--gold); width: 18px; height: 18px; }
+
+    .hero-sub {
+      font-size: 0.8rem;
+      color: var(--sand);
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+      opacity: 0.85;
+      animation: fadeUp 1.2s 0.65s ease both;
+    }
+
+    .hero-cta {
+      display: inline-block;
+      margin-top: 2.5rem;
+      padding: 0.9rem 3rem;
+      border: 1px solid var(--gold);
+      color: var(--gold);
+      text-decoration: none;
+      font-size: 0.72rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      transition: all 0.4s;
+      animation: fadeUp 1.2s 0.8s ease both;
+    }
+
+    .hero-cta:hover {
+      background: var(--gold); color: var(--espresso);
+    }
+
+    .scroll-hint {
+      position: absolute; bottom: 2.5rem; left: 50%;
+      transform: translateX(-50%);
+      display: flex; flex-direction: column; align-items: center; gap: 0.5rem;
+      color: var(--sand); opacity: 0.5;
+      font-size: 0.65rem; letter-spacing: 0.25em; text-transform: uppercase;
+      animation: bounce 2s ease-in-out infinite;
+    }
+
+    .scroll-hint::after {
+      content: '';
+      width: 1px; height: 40px;
+      background: linear-gradient(to bottom, var(--sand), transparent);
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateX(-50%) translateY(0); }
+      50%       { transform: translateX(-50%) translateY(6px); }
+    }
+
+    /* ───── SECTION BASE ───── */
+    section { padding: 7rem 2rem; }
+
+    .section-label {
+      font-size: 0.68rem;
+      color: var(--gold);
+      letter-spacing: 0.4em;
+      text-transform: uppercase;
+      margin-bottom: 1rem;
+      display: block;
+    }
+
+    .section-title {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(2rem, 4vw, 3.2rem);
+      line-height: 1.15;
+      margin-bottom: 1.5rem;
+    }
+
+    .ornament {
+      display: flex; align-items: center; gap: 1rem; margin-bottom: 2.5rem;
+    }
+
+    .ornament span {
+      flex: 1; height: 1px;
+      background: linear-gradient(to right, transparent, var(--caramel), transparent);
+      max-width: 120px;
+    }
+
+    .ornament-diamond {
+      width: 8px; height: 8px;
+      background: var(--gold);
+      transform: rotate(45deg);
+    }
+
+    /* ───── ABOUT ───── */
+    #about {
+      background: var(--espresso);
+      color: var(--sand);
+      padding: 5rem 2rem;
+    }
+
+    .about-visual {
+      position: relative; overflow: hidden;
+      min-height: 560px;
+    }
+
+    .about-visual img {
+      width: 100%; height: 100%; object-fit: cover;
+      transition: transform 0.8s ease;
+    }
+
+    .about-visual:hover img { transform: scale(1.04); }
+
+    .about-visual::after {
+      content: '';
+      position: absolute; inset: 0;
+      background: linear-gradient(to right, transparent 60%, var(--espresso));
+    }
+
+    .about-text {
+      padding: 5rem 4rem;
+      display: flex; flex-direction: column; justify-content: center;
+    }
+
+    .about-text .section-title { color: var(--white); }
+
+    .about-body {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.25rem;
+      line-height: 1.85;
+      color: var(--sand);
+      opacity: 0.9;
+      margin-bottom: 2.5rem;
+    }
+
+    .stats {
+      display: flex; gap: 3rem;
+      margin-top: 1rem;
+    }
+
+    .stat-num {
+      font-family: 'Cinzel', serif;
+      font-size: 2.5rem;
+      color: var(--gold);
+      line-height: 1;
+    }
+
+    .stat-label {
+      font-size: 0.7rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--sand);
+      opacity: 0.6;
+      margin-top: 0.3rem;
+    }
+
+    /* ───── MENU ───── */
+    #menu {
+      background: var(--white);
+      text-align: center;
+    }
+
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5px;
+      max-width: 1100px;
+      margin: 4rem auto 0;
+      background: var(--sand);
+    }
+
+    .menu-card {
+      background: var(--cream);
+      padding: 3rem 2rem;
+      position: relative;
+      overflow: hidden;
+      transition: all 0.4s;
+      cursor: default;
+    }
+
+    .menu-card::before {
+      content: '';
+      position: absolute; bottom: 0; left: 0;
+      width: 100%; height: 3px;
+      background: var(--gold);
+      transform: scaleX(0);
+      transition: transform 0.4s;
+    }
+
+    .menu-card:hover { background: var(--espresso); }
+    .menu-card:hover::before { transform: scaleX(1); }
+
+    .menu-card:hover .menu-icon,
+    .menu-card:hover .menu-name,
+    .menu-card:hover .menu-desc { color: var(--sand); }
+
+    .menu-card:hover .menu-name { color: var(--gold); }
+
+    .menu-icon {
+      font-size: 2.2rem;
+      margin-bottom: 1rem;
+      display: block;
+      transition: color 0.4s;
+    }
+
+    .menu-name {
+      font-family: 'Cinzel', serif;
+      font-size: 1rem;
+      color: var(--dark-roast);
+      margin-bottom: 0.7rem;
+      transition: color 0.4s;
+    }
+
+    .menu-desc {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.05rem;
+      color: var(--caramel);
+      line-height: 1.7;
+      font-style: italic;
+      transition: color 0.4s;
+    }
+
+    /* ───── GALLERY ───── */
+    #gallery {
+      padding: 6rem 0;
+      background: var(--dark-roast);
+      overflow: hidden;
+    }
+
+    .gallery-header {
+      text-align: center;
+      padding: 0 2rem 4rem;
+      color: var(--sand);
+    }
+
+    .gallery-header .section-title { color: var(--white); }
+
+    .gallery-strip {
+      display: flex; gap: 1.5px;
+      overflow: hidden;
+    }
+
+    .gallery-item {
+      flex: 0 0 33.333%;
+      height: 380px;
+      position: relative;
+      overflow: hidden;
+      transition: flex 0.6s cubic-bezier(.4,0,.2,1);
+    }
+
+
+
+    .gallery-item img {
+      width: 100%; height: 100%;
+      object-fit: contain;
+      background: #1a0f00;
+      transition: transform 0.6s ease;
+    }
+
+    .gallery-item:hover img { transform: scale(1.05); }
+
+    .gallery-item-label {
+      position: absolute; bottom: 0; left: 0; right: 0;
+      padding: 2rem 1.5rem 1.5rem;
+      background: linear-gradient(to top, rgba(26,15,0,0.9), transparent);
+      color: var(--sand);
+      font-size: 0.75rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      transform: translateY(100%);
+      transition: transform 0.4s;
+    }
+
+    .gallery-item:hover .gallery-item-label { transform: translateY(0); }
+
+    /* ───── REVIEWS ───── */
+    #reviews {
+      background: var(--cream);
+      text-align: center;
+    }
+
+    .reviews-header .section-title { color: var(--dark-roast); }
+
+    .stars {
+      color: var(--gold);
+      font-size: 1.4rem;
+      letter-spacing: 0.1em;
+      margin: 0.5rem 0 0.3rem;
+    }
+
+    .rating-big {
+      font-family: 'Cinzel', serif;
+      font-size: 3.5rem;
+      color: var(--caramel);
+      line-height: 1;
+    }
+
+    .rating-sub {
+      font-size: 0.75rem;
+      letter-spacing: 0.25em;
+      color: var(--caramel);
+      text-transform: uppercase;
+      opacity: 0.7;
+      margin-bottom: 3.5rem;
+    }
+
+    .reviews-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 2rem;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .review-card {
+      background: var(--white);
+      border: 1px solid rgba(139,90,43,0.12);
+      padding: 2.5rem;
+      position: relative;
+      text-align: left;
+      transition: box-shadow 0.3s, transform 0.3s;
+    }
+
+    .review-card:hover {
+      box-shadow: 0 12px 40px rgba(44,26,10,0.1);
+      transform: translateY(-4px);
+    }
+
+    .review-card::before {
+      content: '\201C';
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 5rem;
+      color: var(--gold);
+      opacity: 0.2;
+      position: absolute;
+      top: 0.5rem; left: 1.5rem;
+      line-height: 1;
+    }
+
+    .review-text {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.15rem;
+      font-style: italic;
+      line-height: 1.75;
+      color: var(--dark-roast);
+      margin-bottom: 1.5rem;
+      position: relative; z-index: 1;
+    }
+
+    .review-author {
+      font-size: 0.72rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--caramel);
+    }
+
+    .review-stars { color: var(--gold); font-size: 0.85rem; margin-bottom: 0.4rem; }
+
+    /* ───── VISIT ───── */
+    #visit {
+      background: var(--espresso);
+      color: var(--sand);
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0;
+      padding: 0;
+    }
+
+    .visit-map {
+      min-height: 480px;
+      position: relative;
+    }
+
+    .visit-map iframe {
+      width: 100%; height: 100%;
+      min-height: 480px;
+      border: none;
+      filter: grayscale(0.3) sepia(0.2);
+    }
+
+    .visit-info {
+      padding: 5rem 4rem;
+      display: flex; flex-direction: column; justify-content: center;
+    }
+
+    .visit-info .section-title { color: var(--white); }
+
+    .info-row {
+      display: flex; align-items: flex-start; gap: 1.2rem;
+      margin-bottom: 1.8rem;
+      color: var(--sand);
+    }
+
+    .info-icon {
+      color: var(--gold); font-size: 1.1rem;
+      margin-top: 0.15rem; flex-shrink: 0;
+    }
+
+    .info-label {
+      font-size: 0.68rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--gold);
+      opacity: 0.8;
+      margin-bottom: 0.3rem;
+    }
+
+    .info-val {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.15rem;
+      line-height: 1.5;
+    }
+
+    .cta-row {
+      display: flex; gap: 1rem; margin-top: 2rem;
+      flex-wrap: wrap;
+    }
+
+    .btn-gold {
+      padding: 0.85rem 2.2rem;
+      background: var(--gold); color: var(--espresso);
+      font-size: 0.72rem; letter-spacing: 0.25em;
+      text-transform: uppercase; text-decoration: none;
+      transition: all 0.3s; border: 1px solid var(--gold);
+      font-family: 'Raleway', sans-serif;
+      font-weight: 500;
+    }
+
+    .btn-gold:hover { background: transparent; color: var(--gold); }
+
+    .btn-outline {
+      padding: 0.85rem 2.2rem;
+      border: 1px solid rgba(201,148,58,0.4); color: var(--sand);
+      font-size: 0.72rem; letter-spacing: 0.25em;
+      text-transform: uppercase; text-decoration: none;
+      transition: all 0.3s;
+      font-family: 'Raleway', sans-serif;
+    }
+
+    .btn-outline:hover { border-color: var(--gold); color: var(--gold); }
+
+    /* ───── FOOTER ───── */
+    footer {
+      background: #0d0700;
+      color: var(--sand);
+      text-align: center;
+      padding: 3rem 2rem;
+      border-top: 1px solid rgba(201,148,58,0.15);
+    }
+
+    .footer-logo {
+      font-family: 'Cinzel', serif;
+      font-size: 1.5rem;
+      color: var(--gold);
+      letter-spacing: 0.2em;
+      margin-bottom: 1rem;
+    }
+
+    .footer-tagline {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 1rem;
+      color: var(--sand);
+      opacity: 0.5;
+      margin-bottom: 2rem;
+    }
+
+    .footer-links {
+      display: flex; justify-content: center; gap: 2.5rem;
+      list-style: none; flex-wrap: wrap; margin-bottom: 2rem;
+    }
+
+    .footer-links a {
+      color: var(--sand); text-decoration: none;
+      font-size: 0.7rem; letter-spacing: 0.2em;
+      text-transform: uppercase; opacity: 0.5;
+      transition: opacity 0.3s, color 0.3s;
+    }
+
+    .footer-links a:hover { opacity: 1; color: var(--gold); }
+
+    .footer-copy {
+      font-size: 0.65rem;
+      opacity: 0.3;
+      letter-spacing: 0.15em;
+    }
+
+    /* ───── RESPONSIVE ───── */
+    @media (max-width: 768px) {
+      nav { padding: 1rem 1.5rem; }
+      .nav-links { display: none; }
+      #about { grid-template-columns: 1fr; }
+      .about-visual { min-height: 280px; }
+      .about-visual::after { display: none; }
+      .about-text { padding: 3rem 1.5rem; }
+      .menu-grid { grid-template-columns: 1fr; }
+      .gallery-strip { flex-wrap: wrap; }
+      .gallery-item { flex: 0 0 100% !important; height: 220px; }
+      .reviews-grid { grid-template-columns: 1fr; }
+      #visit { grid-template-columns: 1fr; }
+      .visit-info { padding: 3rem 1.5rem; }
+      .stats { gap: 2rem; }
+    }
+
+    /* ───── SCROLL REVEAL ───── */
+    .reveal {
+      opacity: 0; transform: translateY(30px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    .reveal-delay-1 { transition-delay: 0.15s; }
+    .reveal-delay-2 { transition-delay: 0.3s; }
+    .reveal-delay-3 { transition-delay: 0.45s; }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" href="#hero">Café <span>Tasnime</span></a>
+  <ul class="nav-links">
+    <li><a href="#about">Notre Histoire</a></li>
+    <li><a href="#menu">Menu</a></li>
+    <li><a href="#gallery">Galerie</a></li>
+    <li><a href="#reviews">Avis</a></li>
+    <li><a href="#visit">Nous Trouver</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-pattern"></div>
+  <div class="hero-content">
+    <p class="hero-tagline">Essaouira · Maroc</p>
+    <h1 class="hero-title">
+      Tasnime
+      <em>مقهى تسنيم</em>
+    </h1>
+    <div class="hero-divider">
+      <span></span>
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 3c1.66 0 3 1.34 3 3s-1.34 3-3 3-3-1.34-3-3 1.34-3 3-3zm0 14.2c-2.5 0-4.71-1.28-6-3.22.03-1.99 4-3.08 6-3.08 1.99 0 5.97 1.09 6 3.08-1.29 1.94-3.5 3.22-6 3.22z"/></svg>
+      <span></span>
+    </div>
+    <p class="hero-sub">Café · Petit-déjeuner beldi · Terrasse</p>
+    <a href="#menu" class="hero-cta">Découvrir le menu</a>
+  </div>
+  <div class="scroll-hint">Défiler</div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  
+  <div class="about-text">
+    <span class="section-label reveal">Notre Histoire</span>
+    <h2 class="section-title reveal reveal-delay-1">L'Art du café<br/>à Essaouira</h2>
+    <div class="ornament reveal reveal-delay-1">
+      <span></span><div class="ornament-diamond"></div><span></span>
+    </div>
+    <p class="about-body reveal reveal-delay-2">
+      Au cœur d'Essaouira, Café Tasnime est un refuge chaleureux où chaque tasse est une invitation au voyage. 
+      Saveurs marocaines authentiques, ambiance accueillante, et une terrasse sous le ciel de l'Atlantique — 
+      ici, le temps s'arrête.
+    </p>
+    <div class="stats reveal reveal-delay-3">
+      <div>
+        <div class="stat-num">4.6</div>
+        <div class="stat-label">Note Google</div>
+      </div>
+      <div>
+        <div class="stat-num">166+</div>
+        <div class="stat-label">Avis clients</div>
+      </div>
+      <div>
+        <div class="stat-num">1–50</div>
+        <div class="stat-label">MAD / pers.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MENU -->
+<section id="menu">
+  <span class="section-label reveal">À la carte</span>
+  <h2 class="section-title reveal reveal-delay-1">Nos Spécialités</h2>
+  <div class="ornament" style="justify-content:center;" class="reveal">
+    <span></span><div class="ornament-diamond"></div><span></span>
+  </div>
+
+  <div class="menu-grid">
+    <div class="menu-card reveal">
+      <span class="menu-icon">☕</span>
+      <div class="menu-name">Café & Espresso</div>
+      <p class="menu-desc">Espresso serré, cappuccino velouté, latte art soigné — chaque café est une cérémonie.</p>
+    </div>
+    <div class="menu-card reveal reveal-delay-1">
+      <span class="menu-icon">🥐</span>
+      <div class="menu-name">Petit-déjeuner Beldi</div>
+      <p class="menu-desc">Msemen croustillant, miel d'argan, fromage frais — l'authenticité marocaine dans votre assiette.</p>
+    </div>
+    <div class="menu-card reveal reveal-delay-2">
+      <span class="menu-icon">🍊</span>
+      <div class="menu-name">Jus Frais</div>
+      <p class="menu-desc">Orange pressée, avocat, grenadine — des saveurs vives cueillis chaque matin.</p>
+    </div>
+    <div class="menu-card reveal reveal-delay-1">
+      <span class="menu-icon">🫖</span>
+      <div class="menu-name">Thé à la Menthe</div>
+      <p class="menu-desc">Le rituel marocain par excellence : thé Gunpowder, menthe fraîche et une pointe de sucre.</p>
+    </div>
+    <div class="menu-card reveal reveal-delay-2">
+      <span class="menu-icon">🌿</span>
+      <div class="menu-name">Mojito Virgin</div>
+      <p class="menu-desc">Citron vert, menthe, sirop naturel — une fraîcheur sans alcool, parfaite en terrasse.</p>
+    </div>
+    <div class="menu-card reveal reveal-delay-3">
+      <span class="menu-icon">🍳</span>
+      <div class="menu-name">Omelette Maison</div>
+      <p class="menu-desc">Omelette dorée aux herbes, pain maison et olives marinées — un déjeuner généreux.</p>
+    </div>
+  </div>
+</section>
+
+
+
+<!-- REVIEWS -->
+<section id="reviews">
+  <div class="reviews-header">
+    <span class="section-label reveal">Ce qu'ils disent</span>
+    <h2 class="section-title reveal reveal-delay-1">Avis de nos clients</h2>
+  </div>
+  <div class="reviews-grid">
+    <div class="review-card reveal">
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">
+        "Agréable terrasse. Endroit très sympa pour faire une halte. Pas de problème pour stationner. Bon café."
+      </p>
+      <div class="review-author">Jean-Robert Chauvot · Guide Local</div>
+    </div>
+    <div class="review-card reveal reveal-delay-1">
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">
+        "On a découvert un endroit très agréable avec des personnes très disponibles et gentilles. Le petit déjeuner beldi marocain était tellement bon qu'on était choqués. Une très belle matinée !"
+      </p>
+      <div class="review-author">Cleopatra Ophel · Guide Local</div>
+    </div>
+    <div class="review-card reveal reveal-delay-2">
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">
+        "Un café chaleureux avec un service attentionné. Le latte art était impressionnant et le café exceptionnel."
+      </p>
+      <div class="review-author">Client fidèle · Essaouira</div>
+    </div>
+    <div class="review-card reveal reveal-delay-3">
+      <div class="review-stars">★★★★☆</div>
+      <p class="review-text">
+        "La meilleure adresse pour le petit-déjeuner beldi à Essaouira. Ambiance apaisante, personnel accueillant, prix très raisonnables."
+      </p>
+      <div class="review-author">Visiteur satisfait · Marrakech</div>
+    </div>
+  </div>
+</section>
+
+<!-- VISIT -->
+<section id="visit">
+  
+    <a href="https://maps.app.goo.gl/wJ2xKSzYM2Etoxyg7" target="_blank"
+       style="position:absolute;bottom:2rem;left:50%;transform:translateX(-50%);
+              background:rgba(201,148,58,0.92);color:#1a0f00;padding:0.85rem 2rem;
+              font-family:Raleway,sans-serif;font-size:0.72rem;letter-spacing:0.25em;
+              text-transform:uppercase;text-decoration:none;border:1px solid #c9943a;
+              backdrop-filter:blur(8px);white-space:nowrap;transition:all 0.3s;"
+       onmouseover="this.style.background='transparent';this.style.color='#c9943a';"
+       onmouseout="this.style.background='rgba(201,148,58,0.92)';this.style.color='#1a0f00';">
+      📍 Voir sur Google Maps
+    </a>
+  </div>
+  <div class="visit-info">
+    <span class="section-label reveal">Nous Trouver</span>
+    <h2 class="section-title reveal reveal-delay-1">Venez nous rendre visite</h2>
+    <div class="ornament reveal reveal-delay-1">
+      <span style="background: linear-gradient(to right, transparent, rgba(201,148,58,0.4), transparent); max-width:80px;"></span>
+      <div class="ornament-diamond"></div>
+      <span style="background: linear-gradient(to right, transparent, rgba(201,148,58,0.4), transparent); max-width:80px;"></span>
+    </div>
+
+    <div class="info-row reveal reveal-delay-2">
+      <div class="info-icon">📍</div>
+      <div>
+        <div class="info-label">Adresse</div>
+        <div class="info-val">Essaouira, El Jadida 44000<br/>Maroc</div>
+      </div>
+    </div>
+
+    <div class="info-row reveal reveal-delay-2">
+      <div class="info-icon">🕐</div>
+      <div>
+        <div class="info-label">Horaires</div>
+        <div class="info-val">Ouvert tous les jours<br/>Jusqu'à 23h30</div>
+      </div>
+    </div>
+
+    <div class="info-row reveal reveal-delay-2">
+      <div class="info-icon">📞</div>
+      <div>
+        <div class="info-label">Téléphone</div>
+        <div class="info-val">06 38 28 42 21</div>
+      </div>
+    </div>
+
+    <div class="info-row reveal reveal-delay-3">
+      <div class="info-icon">💰</div>
+      <div>
+        <div class="info-label">Prix moyen</div>
+        <div class="info-val">1 – 50 MAD par personne</div>
+      </div>
+    </div>
+
+    <div class="cta-row reveal reveal-delay-3">
+      <a href="https://maps.app.goo.gl/wJ2xKSzYM2Etoxyg7" target="_blank" class="btn-gold">Itinéraire Google Maps</a>
+      <a href="tel:0638284221" class="btn-outline">Appeler</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Café Tasnime</div>
+  <p class="footer-tagline">Une pause dorée au cœur d'Essaouira</p>
+  <ul class="footer-links">
+    <li><a href="#about">Notre Histoire</a></li>
+    <li><a href="#menu">Menu</a></li>
+    <li><a href="#gallery">Galerie</a></li>
+    <li><a href="#reviews">Avis</a></li>
+    <li><a href="#visit">Contact</a></li>
+  </ul>
+  <p class="footer-copy">© 2025 Café Tasnime · Essaouira, Maroc · F727+8J Ghazoua</p>
+</footer>
+
+<script>
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  reveals.forEach(el => observer.observe(el));
+
+  // Nav background on scroll
+  const nav = document.querySelector('nav');
+  window.addEventListener('scroll', () => {
+    nav.style.background = window.scrollY > 60
+      ? 'rgba(13,7,0,0.97)'
+      : 'rgba(26,15,0,0.85)';
+  });
+</script>
+</body>
+</html>
